@@ -1,0 +1,109 @@
+﻿<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7 Kebiasaan - SMPN 1 Bancak</title><meta name="theme-color" content="#E3232B">
+<link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="logo.png">
+<link rel="manifest" href='data:application/manifest+json,{"name":"7 Kebiasaan SMPN 1 Bancak","short_name":"7 Kebiasaan","display":"standalone"}'>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--m:#E3232B;--k:#FFEB00;--b:#2E3A8C;--g:#16A34A;--l:#E5E7EB}
+*{box-sizing:border-box;margin:0}body{font:16px/1.5 'Plus Jakarta Sans',sans-serif;color:#1F2937;background:#fff;padding-bottom:84px}
+header{background:var(--m);color:#fff;border-bottom:6px solid var(--k);padding:14px;display:flex;gap:12px;align-items:center}header img{width:56px}h1{font-size:20px;line-height:1.2}
+main{max-width:640px;margin:auto;padding:14px}
+.c{border:1px solid var(--l);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px #2e3a8c12}
+.q{background:var(--k);font-weight:600;border:0}
+h2{font-size:17px;color:var(--b);margin-bottom:8px}label{display:block;font-size:13px;font-weight:600;margin-top:8px}
+input,select,textarea,button{font:inherit;width:100%;min-height:48px;border:1px solid var(--l);border-radius:12px;padding:10px;background:#fff;color:inherit}
+button{background:var(--b);color:#fff;font-weight:600;border:0;margin-top:10px;cursor:pointer}button:disabled{opacity:.5}.red{background:var(--m)}
+.h{display:flex;gap:12px;align-items:center;padding:12px;border:2px solid var(--l);border-radius:16px;margin-top:8px;font-size:16px}
+.h input{width:26px;min-height:26px;accent-color:var(--g)}.h:has(:checked){border-color:var(--g);background:#f0fdf4}
+progress{width:100%;accent-color:var(--g)}
+nav{position:fixed;left:12px;right:12px;bottom:12px;display:flex;gap:8px;padding:8px;border-radius:16px;background:#ffffffd9;backdrop-filter:blur(10px);box-shadow:0 4px 20px #0002}
+nav button{margin:0;background:none;color:var(--b)}nav button.on{background:var(--b);color:#fff}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--l);padding:8px;text-align:left}
+.f{max-width:48%;border-radius:12px;margin:6px 2% 0 0}
+@media(min-width:900px){nav{top:100px;right:auto;bottom:auto;width:170px;flex-direction:column}body{padding-left:190px}}
+</style></head><body>
+<header><img src="logo.png" alt="Logo"><div><h1>7 Kebiasaan Anak Indonesia Hebat</h1><small>SMPN 1 Bancak</small></div></header>
+<main id="app">Memuat…</main><nav id="nav"></nav>
+<script>
+// Tempel URL Web App Apps Script di sini. Jika kosong = mode coba (data contoh, tidak tersimpan)
+const API_URL = "https://script.google.com/macros/s/AKfycbwrJhRwf_BogdvmalQil-hw0YzklybPBmcYfYdrn-ESJIEzmUNPmx0mjoZ017QL7-CYbw/exec";
+const KEBIASAAN=["🌅 Bangun pagi","🙏 Beribadah","🏃 Berolahraga","🥗 Makan sehat dan bergizi","📚 Gemar belajar","🤝 Bermasyarakat","🌙 Tidur cepat"];
+const KELAS=[7,8,9].flatMap(t=>[..."ABCD"].map(h=>t+h));
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const rapi=s=>s.trim().replace(/\s+/g," ").toUpperCase();
+const hariIni=()=>new Date().toLocaleDateString("en-CA");
+const opsi=a=>a.map(x=>`<option>${esc(x)}</option>`).join("");
+let D, token="", tab="isi", R=[], timer;
+
+const demo={init:{mulai:"2026-12-21",selesai:"2027-01-02",quotes:["Kebiasaan kecil hari ini, prestasi besar esok hari.","Liburan seru, kebiasaan baik tetap jalan."],siswa:{"7A":["Contoh Siswa A","Contoh Siswa B"]}},login:{token:"coba"},
+rekap:{rows:[{tanggal:hariIni(),nama:"Contoh Siswa A",cek:[1,1,0,1,1,0,1],catatan:"Membantu orang tua",foto:[]}]}};
+async function api(action,data={}){
+  if(!API_URL)return demo[action]||{ok:true};
+  const r=await (await fetch(API_URL,{method:"POST",body:JSON.stringify({action,token,...data})})).json();
+  if(r.error)throw Error(r.error);return r;
+}
+const gagal=e=>alert("Gagal: "+e.message+"\nPeriksa internet lalu coba lagi.");
+async function sibuk(b,f){b.disabled=true;try{await f()}catch(e){gagal(e)}b.disabled=false}
+
+function kecilkan(file){return new Promise((ok,no)=>{const i=new Image;i.onload=()=>{const s=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.7).split(",")[1])};i.onerror=()=>no(Error("Foto tidak terbaca"));i.src=URL.createObjectURL(file)})}
+
+function render(){
+  clearInterval(timer);
+  const menu=token?[["isi","Isi laporan"],["rekap","Rekap"],["siswa","Siswa"],["atur","Atur"]]:[["isi","Isi laporan"],["guru","Guru"]];
+  $("#nav").innerHTML=menu.map(([k,t])=>`<button class="${k==tab?"on":""}" onclick="tab='${k}';render()">${t}</button>`).join("");
+  ({isi,guru,rekap,siswa,atur})[tab]();
+}
+function isi(){
+  const t=hariIni(),maks=t<D.selesai?t:D.selesai;
+  $("#app").innerHTML=(API_URL?"":'<div class="c">Mode coba: data tidak disimpan.</div>')+
+  `<div class="c q" id="q"></div>
+  <div class="c"><label>Kelas<select id="kl"><option value="">Pilih kelas</option>${opsi(KELAS)}</select></label>
+  <label>Nama lengkap<input id="nm" maxlength="60" autocomplete="name" placeholder="Ketik sesuai daftar hadir"></label>
+  <label>Tanggal kegiatan<input type="date" id="tg" min="${D.mulai}" max="${maks}" value="${maks<D.mulai?"":maks}"></label></div>
+  <div class="c"><h2>Kebiasaan hari ini: <span id="n">0</span>/7</h2><progress id="p" max="7" value="0"></progress>
+  ${KEBIASAAN.map(k=>`<label class="h"><input type="checkbox" class="cek">${k}</label>`).join("")}</div>
+  <div class="c"><label>Foto kegiatan (maksimal 2)<input type="file" id="ft" accept="image/*" multiple></label>
+  <label>Cerita singkat<textarea id="ct" maxlength="300" rows="3"></textarea></label>
+  <button class="red" id="kirim">Kirim laporan</button></div>`;
+  let i=0;const ganti=()=>$("#q").textContent="✨ "+(D.quotes[i++%D.quotes.length]||"Semangat!");ganti();timer=setInterval(ganti,8000);
+  const cek=()=>[...document.querySelectorAll(".cek")].map(c=>+c.checked);
+  document.querySelectorAll(".cek").forEach(c=>c.onchange=()=>{$("#n").textContent=$("#p").value=cek().reduce((a,b)=>a+b)});
+  $("#kirim").onclick=e=>sibuk(e.target,async()=>{
+    const kelas=$("#kl").value,nama=rapi($("#nm").value),tanggal=$("#tg").value,f=[...$("#ft").files];
+    if(!kelas||nama.length<3||!tanggal)return alert("Isi kelas, nama, dan tanggal.");
+    if(tanggal<D.mulai||tanggal>maks)return alert("Tanggal di luar masa liburan.");
+    if(f.length>2)return alert("Pilih maksimal 2 foto.");
+    await api("submit",{kelas,nama,tanggal,cek:cek(),catatan:$("#ct").value,foto:await Promise.all(f.map(kecilkan))});
+    alert("Laporan terkirim. Hebat!");render();
+  });
+}
+function guru(){
+  $("#app").innerHTML=`<div class="c"><h2>Masuk sebagai guru</h2><input type="password" id="pw" placeholder="Kata sandi admin"><button id="masuk">Masuk</button></div>`;
+  $("#masuk").onclick=e=>sibuk(e.target,async()=>{const r=await api("login",{password:$("#pw").value});token=r.token;D.siswa=r.siswa||D.siswa;tab="rekap";render()});
+}
+function rekap(){
+  $("#app").innerHTML=`<div class="c"><label>Kelas<select id="kl">${opsi(KELAS)}</select></label><label>Tanggal<input type="date" id="tg" value="${hariIni()}"></label><button id="lihat">Tampilkan</button><button id="csv">Unduh Excel (CSV) kelas ini</button></div><div id="hasil"></div>`;
+  const muat=async()=>{const kelas=$("#kl").value;R=(await api("rekap",{kelas})).rows;
+    const tg=$("#tg").value,h=R.filter(r=>r.tanggal==tg),belum=(D.siswa[kelas]||[]).filter(n=>!h.some(r=>rapi(r.nama)==rapi(n)));
+    $("#hasil").innerHTML=`<div class="c"><h2>Sudah melapor: ${h.length}</h2>${h.length?'<div class="t"><table><tr><th>Nama</th><th>Skor</th><th></th></tr>'+h.map((r,i)=>`<tr><td>${esc(r.nama)}</td><td>${r.cek.reduce((a,b)=>a+b,0)}/7</td><td><button data-i="${i}">Detail</button></td></tr>`).join("")+"</table></div>":"Belum ada laporan pada tanggal ini."}</div><div id="detail"></div><div class="c"><h2>Belum melapor: ${belum.length}</h2>${belum.map(esc).join("<br>")||"Tidak ada."}</div>`;
+    document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>sibuk(b,async()=>{const r=h[b.dataset.i];
+      const img=await Promise.all(r.foto.map(id=>api("foto",{id})));
+      $("#detail").innerHTML=`<div class="c"><h2>${esc(r.nama)}</h2>${KEBIASAAN.map((k,j)=>(r.cek[j]?"✅ ":"⬜ ")+k).join("<br>")}<p>${esc(r.catatan)}</p>${img.map(x=>`<img class="f" src="data:image/jpeg;base64,${x.data}">`).join("")}</div>`;
+      $("#detail").scrollIntoView()}));
+  };
+  $("#lihat").onclick=e=>sibuk(e.target,muat);
+  $("#csv").onclick=e=>sibuk(e.target,async()=>{const kelas=$("#kl").value,rows=(await api("rekap",{kelas})).rows;
+    const csv=[["Tanggal","Kelas","Nama",...KEBIASAAN.map(k=>k.slice(k.indexOf(" ")+1)),"Catatan"],...rows.map(r=>[r.tanggal,kelas,r.nama,...r.cek,r.catatan])].map(b=>b.map(v=>`"${String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')}"`).join(";")).join("\r\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download=`rekap-${kelas}.csv`;a.click()});
+}
+function siswa(){
+  $("#app").innerHTML=`<div class="c"><h2>Daftar nama siswa</h2><select id="kl">${opsi(KELAS)}</select><label>Satu nama per baris (bisa tempel dari Excel)<textarea id="ls" rows="15"></textarea></label><button id="simpan">Simpan daftar</button></div>`;
+  const muat=()=>$("#ls").value=(D.siswa[$("#kl").value]||[]).join("\n");$("#kl").onchange=muat;muat();
+  $("#simpan").onclick=e=>sibuk(e.target,async()=>{const kelas=$("#kl").value,nama=[...new Set($("#ls").value.split("\n").map(s=>s.trim().replace(/^[=+\-@]+/,"")).filter(Boolean))];await api("siswa",{kelas,nama});D.siswa[kelas]=nama;alert("Daftar tersimpan.")});
+}
+function atur(){
+  $("#app").innerHTML=`<div class="c"><h2>Masa liburan</h2><label>Mulai<input type="date" id="a" value="${D.mulai}"></label><label>Selesai<input type="date" id="z" value="${D.selesai}"></label><label>Quote (satu per baris)<textarea id="qs" rows="8">${esc(D.quotes.join("\n"))}</textarea></label><button id="simpan">Simpan pengaturan</button></div>`;
+  $("#simpan").onclick=e=>sibuk(e.target,async()=>{const s={mulai:$("#a").value,selesai:$("#z").value,quotes:$("#qs").value.split("\n").filter(q=>q.trim())};await api("atur",s);Object.assign(D,s);alert("Pengaturan tersimpan.")});
+}
+api("init").then(d=>{D=d;render()}).catch(e=>$("#app").textContent="Gagal memuat: "+e.message+". Muat ulang halaman.");
+</script></body></html>
